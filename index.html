@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="id" data-ui-theme="gold">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0f" id="metaThemeColor">
+<title>AZII STORE • Generator Deskripsi Akun</title>
+<style>
+:root,
+:root[data-ui-theme="gold"]{
+  --bg:#090a0f;
+  --bg-glow:rgba(250,204,21,.13);
+  --bg-glow-2:rgba(249,115,22,.07);
+  --surface:#12141c;
+  --surface-2:#191c26;
+  --field:#0d0f16;
+  --glass:rgba(12,14,20,.82);
+  --text:#f4f4f6;
+  --muted:#8d95a5;
+  --border:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.14);
+  --accent:#facc15;
+  --accent-2:#f59e0b;
+  --accent-soft:rgba(250,204,21,.13);
+  --accent-border:rgba(250,204,21,.34);
+  --accent-text:#0e0f12;
+  --accent-glow:rgba(250,204,21,.22);
+  --accent-ink:#facc15;
+  --ok:#34d399;
+  --ok-text:#052e16;
+  --ok-soft:rgba(52,211,153,.14);
+  --danger:#f87171;
+  --shadow:0 10px 30px rgba(0,0,0,.38);
+  --inner-hi:inset 0 1px 0 rgba(255,255,255,.05);
+  color-scheme:dark;
+}
+:root[data-ui-theme="cyber"]{
+  --bg:#060b14;
+  --bg-glow:rgba(34,211,238,.15);
+  --bg-glow-2:rgba(99,102,241,.10);
+  --surface:#0e1626;
+  --surface-2:#152036;
+  --field:#09101d;
+  --glass:rgba(8,13,24,.84);
+  --text:#eef6ff;
+  --muted:#8aa0bf;
+  --border:rgba(148,184,255,.10);
+  --border-strong:rgba(148,184,255,.18);
+  --accent:#22d3ee;
+  --accent-2:#38bdf8;
+  --accent-soft:rgba(34,211,238,.13);
+  --accent-border:rgba(34,211,238,.36);
+  --accent-text:#04151e;
+  --accent-glow:rgba(34,211,238,.25);
+  --accent-ink:#22d3ee;
+  --ok:#34d399;
+  --ok-text:#052e16;
+  --ok-soft:rgba(52,211,153,.14);
+  --danger:#fb7185;
+  --shadow:0 10px 30px rgba(0,0,0,.44);
+  --inner-hi:inset 0 1px 0 rgba(255,255,255,.05);
+  color-scheme:dark;
+}
+:root[data-ui-theme="crimson"]{
+  --bg:#0c080a;
+  --bg-glow:rgba(244,63,94,.15);
+  --bg-glow-2:rgba(249,115,22,.09);
+  --surface:#161013;
+  --surface-2:#20161b;
+  --field:#0f0a0d;
+  --glass:rgba(14,9,12,.84);
+  --text:#faf2f4;
+  --muted:#a68f96;
+  --border:rgba(255,210,220,.08);
+  --border-strong:rgba(255,210,220,.15);
+  --accent:#fb7185;
+  --accent-2:#f97316;
+  --accent-soft:rgba(251,113,133,.13);
+  --accent-border:rgba(251,113,133,.36);
+  --accent-text:#1b060a;
+  --accent-glow:rgba(249,115,22,.24);
+  --accent-ink:#fb7185;
+  --ok:#34d399;
+  --ok-text:#052e16;
+  --ok-soft:rgba(52,211,153,.14);
+  --danger:#fda4af;
+  --shadow:0 10px 30px rgba(0,0,0,.44);
+  --inner-hi:inset 0 1px 0 rgba(255,255,255,.05);
+  color-scheme:dark;
+}
+:root[data-ui-theme="light"]{
+  --bg:#f3f5f8;
+  --bg-glow:rgba(234,179,8,.16);
+  --bg-glow-2:rgba(59,130,246,.07);
+  --surface:#ffffff;
+  --surface-2:#f1f3f7;
+  --field:#f7f8fb;
+  --glass:rgba(243,245,248,.86);
+  --text:#111827;
+  --muted:#64748b;
+  --border:rgba(15,23,42,.08);
+  --border-strong:rgba(15,23,42,.14);
+  --accent:#111827;
+  --accent-2:#334155;
+  --accent-soft:rgba(234,179,8,.16);
+  --accent-border:rgba(202,138,4,.40);
+  --accent-text:#facc15;
+  --accent-glow:rgba(17,24,39,.14);
+  --accent-ink:#92400e;
+  --ok:#059669;
+  --ok-text:#ffffff;
+  --ok-soft:rgba(5,150,105,.12);
+  --danger:#dc2626;
+  --shadow:0 8px 24px rgba(15,23,42,.07);
+  --inner-hi:inset 0 1px 0 rgba(255,255,255,.8);
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;padding:0;
+  width:100%;max-width:100%;
+  min-height:100vh;min-height:100dvh;
+  overflow-x:hidden;
+  overflow-x:clip;
+}
+body{
+  position:relative;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.45;
+  transition:background-color .25s ease,color .25s ease;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(600px 320px at 10% -40px,var(--bg-glow),transparent 70%),
+    radial-gradient(500px 280px at 95% 120px,var(--bg-glow-2),transparent 70%);
+}
+button,input{font-family:inherit}
+
+/* Sticky Glass Header */
+.topbar{
+  position:sticky;top:0;z-index:40;width:100%;
+  background:var(--glass);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;
+}
+.topbar-in{
+  width:100%;max-width:600px;margin:0 auto;min-width:0;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;gap:8px;
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.logo-frame{
+  width:38px;height:38px;border-radius:11px;overflow:hidden;flex:0 0 38px;
+  border:1px solid var(--border-strong);
+  box-shadow:0 4px 14px var(--accent-glow);
+  display:grid;place-items:center;background:#000;
+}
+.logo-frame svg{width:100%;height:100%;display:block}
+.brand-text{min-width:0;overflow:hidden}
+.brand-row{display:flex;align-items:center;gap:6px;min-width:0}
+.store-name{
+  font-size:.72rem;font-weight:800;letter-spacing:.13em;
+  color:var(--accent-ink);white-space:nowrap;
+}
+.badge{
+  font-size:.6rem;font-weight:700;letter-spacing:.05em;
+  padding:1.5px 6px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-ink);
+  border:1px solid var(--accent-border);
+  white-space:nowrap;flex-shrink:0;
+}
+h1{
+  font-size:clamp(.8rem,3.6vw,.95rem);
+  font-weight:700;margin:1px 0 0;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* Theme Swatch Switcher */
+.swatches{
+  display:flex;align-items:center;gap:6px;flex:0 0 auto;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:5px 7px;
+  box-shadow:var(--inner-hi);
+}
+.swatch{
+  width:18px;height:18px;border-radius:50%;border:2px solid transparent;
+  padding:0;cursor:pointer;position:relative;flex:0 0 auto;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.swatch::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.swatch:active{transform:scale(.88)}
+.swatch[data-set-theme="gold"]{background:linear-gradient(135deg,#facc15,#f59e0b)}
+.swatch[data-set-theme="cyber"]{background:linear-gradient(135deg,#22d3ee,#3b82f6)}
+.swatch[data-set-theme="crimson"]{background:linear-gradient(135deg,#fb7185,#f97316)}
+.swatch[data-set-theme="light"]{background:linear-gradient(135deg,#ffffff,#cbd5e1);border-color:rgba(0,0,0,.18)}
+.swatch.active{
+  transform:scale(1.12);
+  box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--accent);
+}
+
+/* Main Container */
+.wrap{
+  width:100%;max-width:600px;margin:0 auto;overflow-x:clip;
+  padding:14px 12px calc(92px + env(safe-area-inset-bottom,0px));
+}
+
+/* Quick Kode 0 Skill Bar */
+.quick-bar{
+  width:100%;max-width:100%;min-width:0;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;gap:10px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:10px 10px 10px 12px;margin-bottom:14px;
+  box-shadow:var(--shadow),var(--inner-hi);
+}
+.quick-info{
+  display:grid;grid-template-columns:36px minmax(0,1fr);
+  align-items:center;gap:10px;min-width:0;
+}
+.icon-box{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--accent-soft);color:var(--accent-ink);
+  border:1px solid var(--accent-border);
+  display:grid;place-items:center;
+}
+.quick-text{min-width:0;overflow:hidden}
+.quick-title{font-size:.86rem;font-weight:700;line-height:1.2}
+.quick-sub{
+  display:block;width:100%;
+  font-size:.72rem;color:var(--muted);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.btn-pill{
+  border:0;border-radius:11px;padding:9px 13px;white-space:nowrap;
+  font-size:.82rem;font-weight:700;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:var(--accent-text);
+  box-shadow:0 4px 12px var(--accent-glow);
+  transition:transform .12s ease,opacity .15s ease,background-color .15s ease;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.btn-pill:active{transform:scale(.95)}
+.btn-pill.done{background:var(--ok);color:var(--ok-text);box-shadow:0 4px 12px rgba(52,211,153,.28)}
+
+/* Panels (Tabs) */
+.panel{display:none;width:100%;min-width:0}
+.panel.active{display:block;animation:panelIn .2s ease}
+@keyframes panelIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Cards */
+.card{
+  width:100%;max-width:100%;min-width:0;overflow:hidden;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:14px;margin-bottom:13px;
+  box-shadow:var(--shadow),var(--inner-hi);
+}
+.card-head{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;gap:8px;min-width:0;margin-bottom:12px;
+}
+.card-title{
+  display:flex;align-items:center;gap:8px;min-width:0;
+  font-size:.94rem;font-weight:700;margin:0;
+}
+.card-title svg{width:17px;height:17px;color:var(--accent-ink);flex-shrink:0}
+.chip-meta{
+  font-size:.69rem;font-weight:700;color:var(--muted);
+  background:var(--surface-2);border:1px solid var(--border);
+  padding:3px 8px;border-radius:999px;white-space:nowrap;
+}
+
+/* Segmented Toggle */
+.seg{
+  width:100%;min-width:0;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;
+  background:var(--field);border:1px solid var(--border);
+  border-radius:13px;padding:4px;
+}
+.seg button{
+  min-width:0;border:0;background:transparent;color:var(--muted);
+  border-radius:10px;padding:10px 8px;cursor:pointer;
+  transition:all .18s ease;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+}
+.seg button strong{font-size:.88rem;font-weight:700;color:inherit}
+.seg button span{font-size:.69rem;opacity:.82}
+.seg button.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:var(--accent-text);
+  box-shadow:0 4px 14px var(--accent-glow);
+}
+
+/* Form Grid */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%;min-width:0}
+@media (max-width:440px){.grid{grid-template-columns:minmax(0,1fr)}}
+.field{position:relative;min-width:0}
+.field.full{grid-column:1 / -1}
+label{
+  display:block;font-size:.73rem;font-weight:600;
+  color:var(--muted);margin-bottom:5px;letter-spacing:.01em;
+}
+input[type=text]{
+  width:100%;max-width:100%;min-width:0;
+  background:var(--field);color:var(--text);
+  border:1px solid var(--border-strong);border-radius:12px;
+  padding:11px 12px;font-size:1rem;line-height:1.3;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+input[type=text]::placeholder{color:var(--muted);opacity:.65}
+input[type=text]:focus{
+  outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+
+/* Hot Spec Rows */
+.hotrow{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:8px;align-items:center;margin-bottom:8px;width:100%;min-width:0;
+}
+.hotrow.single{grid-template-columns:minmax(0,1fr)}
+.btn-icon-del{
+  width:42px;height:44px;border-radius:11px;
+  background:var(--surface-2);color:var(--muted);
+  border:1px solid var(--border);cursor:pointer;
+  display:grid;place-items:center;font-size:1.2rem;line-height:1;
+  transition:color .15s ease,border-color .15s ease;
+}
+.btn-icon-del:hover,.btn-icon-del:active{color:var(--danger);border-color:rgba(248,113,113,.38)}
+
+/* Output Preview Box */
+.preview-box{
+  width:100%;max-width:100%;min-width:0;
+  background:var(--field);border:1px solid var(--border-strong);
+  border-radius:14px;overflow:hidden;
+}
+.preview-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 11px;background:var(--surface-2);border-bottom:1px solid var(--border);
+  font-size:.69rem;font-weight:700;color:var(--muted);letter-spacing:.06em;
+}
+.dots{display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--border-strong)}
+.dot.live{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+output{
+  display:block;width:100%;max-width:100%;min-width:0;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+  padding:12px;font-size:.86rem;line-height:1.52;min-height:110px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--text);
+}
+output.judul-out{min-height:66px;font-size:.94rem;font-weight:600;font-family:inherit}
+
+/* Buttons */
+.btn{
+  width:100%;border:0;border-radius:13px;padding:12px 14px;
+  font-size:.92rem;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:var(--accent-text);
+  box-shadow:0 6px 18px var(--accent-glow);
+  transition:transform .12s ease,filter .15s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn.secondary{
+  background:var(--surface-2);color:var(--text);
+  border:1px solid var(--border-strong);box-shadow:none;
+}
+.btn.dashed{
+  background:transparent;color:var(--accent-ink);
+  border:1px dashed var(--accent-border);box-shadow:none;
+}
+.row{display:flex;gap:8px;margin-top:11px;width:100%;min-width:0}
+.row .btn{flex:1;min-width:0}
+.row .btn.slim{flex:0 0 auto;width:auto;padding:12px 18px}
+
+.hint{
+  font-size:.76rem;color:var(--muted);margin:10px 2px 0;line-height:1.45;
+}
+.hint code{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:5px;padding:1px 5px;font-size:.74rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* Ucapan Action Tiles */
+.ucapan-grid{
+  display:flex;flex-direction:column;gap:9px;
+  width:100%;max-width:100%;min-width:0;
+}
+.ut-card{
+  appearance:none;-webkit-appearance:none;margin:0;
+  display:block;width:100%;max-width:100%;min-width:0;overflow:hidden;
+  text-align:left;cursor:pointer;
+  background:var(--field);border:1px solid var(--border-strong);
+  border-radius:14px;padding:11px;color:var(--text);
+  transition:border-color .16s ease,transform .12s ease,background-color .16s ease;
+}
+.ut-card:active{transform:scale(.98)}
+.ut-card.copied{border-color:var(--ok);background:var(--ok-soft)}
+.ut-row{
+  display:grid;grid-template-columns:38px minmax(0,1fr) auto;
+  align-items:center;gap:10px;
+  width:100%;min-width:0;overflow:hidden;
+}
+.ut-icon{
+  width:38px;height:38px;border-radius:11px;
+  display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent-ink);
+  border:1px solid var(--accent-border);
+}
+.ut-card.copied .ut-icon{background:var(--ok);color:var(--ok-text);border-color:var(--ok)}
+.ut-body{display:block;min-width:0;overflow:hidden}
+.ut-title{
+  display:block;min-width:0;font-size:.9rem;font-weight:700;line-height:1.28;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ut-preview{
+  display:block;min-width:0;font-size:.74rem;color:var(--muted);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ut-action{
+  display:inline-block;font-size:.72rem;font-weight:700;white-space:nowrap;
+  padding:5px 10px;border-radius:999px;
+  background:var(--surface-2);color:var(--text);
+  border:1px solid var(--border);
+}
+.ut-card.copied .ut-action{background:var(--ok);color:var(--ok-text);border-color:transparent}
+
+/* Password Vault */
+.pw-vault{
+  width:100%;max-width:100%;min-width:0;
+  background:var(--field);border:1px solid var(--border-strong);
+  border-radius:16px;padding:20px 12px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.pw-vault::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(280px 120px at 50% 0%,var(--accent-soft),transparent 70%);
+}
+output.pw-out{
+  position:relative;min-height:auto;padding:4px 0;
+  font-size:clamp(1.06rem,5.1vw,1.38rem);font-weight:700;letter-spacing:.07em;
+  color:var(--text);text-align:center;
+}
+.pw-badges{
+  position:relative;display:flex;justify-content:center;flex-wrap:wrap;
+  gap:6px;margin-top:12px;
+}
+.pill-tag{
+  font-size:.69rem;font-weight:600;padding:3px 9px;border-radius:999px;
+  background:var(--surface-2);color:var(--muted);border:1px solid var(--border);
+}
+.pill-tag.ok{background:var(--ok-soft);color:var(--ok);border-color:rgba(52,211,153,.3)}
+
+/* Floating Bottom Navigation */
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));
+  pointer-events:none;
+}
+.nav-dock{
+  pointer-events:auto;width:100%;max-width:560px;margin:0 auto;
+  background:var(--glass);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--border-strong);
+  border-radius:22px;padding:6px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  box-shadow:0 14px 36px rgba(0,0,0,.42),var(--inner-hi);
+}
+:root[data-ui-theme="light"] .nav-dock{box-shadow:0 12px 28px rgba(15,23,42,.12),var(--inner-hi)}
+.nav-btn{
+  min-width:0;border:1px solid transparent;background:transparent;color:var(--muted);
+  border-radius:16px;padding:8px 4px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:.69rem;font-weight:600;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .12s ease;
+}
+.nav-btn svg{width:20px;height:20px}
+.nav-btn:active{transform:scale(.94)}
+.nav-btn.active{
+  background:var(--accent-soft);color:var(--accent);
+  border:1px solid var(--accent-border);
+}
+:root[data-ui-theme="light"] .nav-btn.active{
+  background:var(--accent);color:var(--accent-text);border-color:transparent;
+}
+
+/* Floating Toast */
+.float-toast{
+  position:fixed;left:50%;
+  bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,16px);
+  opacity:0;pointer-events:none;z-index:60;
+  background:var(--surface-2);color:var(--text);
+  border:1px solid var(--accent-border);
+  border-radius:999px;padding:9px 16px;
+  font-size:.82rem;font-weight:700;
+  display:flex;align-items:center;gap:7px;
+  box-shadow:0 10px 28px rgba(0,0,0,.45);
+  transition:opacity .2s ease,transform .22s cubic-bezier(.2,.9,.3,1.1);
+  max-width:calc(100vw - 24px);
+  white-space:nowrap;
+}
+.float-toast span{overflow:hidden;text-overflow:ellipsis}
+.float-toast.show{opacity:1;transform:translate(-50%,0)}
+.float-toast svg{width:15px;height:15px;color:var(--ok);flex-shrink:0}
+.float-toast.err{border-color:rgba(248,113,113,.45)}
+.float-toast.err svg{color:var(--danger)}
+
+@media (max-width:420px){
+  .topbar{padding:calc(9px + env(safe-area-inset-top,0px)) 10px 9px}
+  .logo-frame{width:34px;height:34px;flex:0 0 34px;border-radius:10px}
+  .brand{gap:8px}
+  .store-name{font-size:.66rem;letter-spacing:.11em}
+  .badge{font-size:.56rem;padding:1.5px 5px}
+  .swatches{gap:5px;padding:4px 6px}
+  .swatch{width:16px;height:16px}
+  .swatch::after{inset:-6px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="logo-frame">
+        <svg width="38" height="38" viewBox="0 0 1254 1254" aria-label="AZII STORE" role="img"><rect width="1254" height="1254" fill="#000"/><polygon fill="#fff" points="730,210 385,465 540,415 160,950 392,818 483,693 397,730 535,555 395,1068 537,915 560,797 738,703 597,686"/><polygon fill="#fff" points="705,423 1080,300 886,543 908,462 735,520 750,553 1075,615 905,790 395,1068 537,915 602,843 855,705 870,663 647,625"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-row">
+          <span class="store-name">AZII STORE</span>
+          <span class="badge">FF TOOLS</span>
+        </div>
+        <h1>Generator Deskripsi Akun</h1>
+      </div>
+    </div>
+    <div class="swatches" role="group" aria-label="Pilih tema warna">
+      <button type="button" class="swatch active" data-set-theme="gold" title="Obsidian Gold" aria-label="Tema Obsidian Gold"></button>
+      <button type="button" class="swatch" data-set-theme="cyber" title="Cyber Navy" aria-label="Tema Cyber Navy"></button>
+      <button type="button" class="swatch" data-set-theme="crimson" title="Crimson Fire" aria-label="Tema Crimson Fire"></button>
+      <button type="button" class="swatch" data-set-theme="light" title="Clean Light" aria-label="Tema Clean Light"></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Quick Bar: Kode 0 Skill -->
+  <div class="quick-bar">
+    <div class="quick-info">
+      <div class="icon-box" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="quick-text">
+        <div class="quick-title">Kode 0 Skill</div>
+        <div class="quick-sub">#FF#dGJ/ZW9jYmd4dW9yZH9xZ38=</div>
+      </div>
+    </div>
+    <button class="btn-pill" id="copyKode" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span>Salin Kode</span>
+    </button>
+  </div>
+
+  <!-- TAB 1: DESKRIPSI -->
+  <section class="panel active" id="tab-deskripsi">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Status Bind
+        </h2>
+        <span class="chip-meta" id="bindBadge">Google</span>
+      </div>
+      <input type="hidden" id="bind" value="On">
+      <div class="seg" id="bindGroup">
+        <button type="button" class="active" data-val="On">
+          <strong>Bind On</strong>
+          <span>Rebind • Google</span>
+        </button>
+        <button type="button" data-val="Kosong">
+          <strong>Bind Kosong</strong>
+          <span>Manajemen FB</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Spek Akun
+        </h2>
+        <span class="chip-meta">Opsional</span>
+      </div>
+      <div class="grid">
+        <div class="field full">
+          <label for="nickname">Nickname</label>
+          <input type="text" id="nickname" autocomplete="off" placeholder="Masukkan nickname free fire">
+        </div>
+        <div class="field">
+          <label for="character">Character</label>
+          <input type="text" id="character" autocomplete="off" placeholder="Jumlah karakter">
+        </div>
+        <div class="field">
+          <label for="diamonds">Diamonds</label>
+          <input type="text" id="diamonds" autocomplete="off" placeholder="Jumlah diamond">
+        </div>
+        <div class="field">
+          <label for="skin">Vault</label>
+          <input type="text" id="skin" autocomplete="off" placeholder="Jumlah Vault (Baju)">
+        </div>
+        <div class="field">
+          <label for="winrate">Win Rate</label>
+          <input type="text" id="winrate" autocomplete="off" placeholder="Contoh: 52.4%">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+          Rank
+        </h2>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="rankBr">Rank BR</label>
+          <input type="text" id="rankBr" autocomplete="off" placeholder="Contoh: Platinum I">
+        </div>
+        <div class="field">
+          <label for="rankCs">Rank CS</label>
+          <input type="text" id="rankCs" autocomplete="off" placeholder="Contoh: Platinum I">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          Hasil Deskripsi
+        </h2>
+        <span class="chip-meta" id="descStats">0 baris</span>
+      </div>
+      <div class="preview-box">
+        <div class="preview-bar">
+          <div class="dots"><span class="dot live"></span><span>LIVE PREVIEW</span></div>
+          <span id="descChars">0 kar</span>
+        </div>
+        <output id="result"></output>
+      </div>
+      <div class="row">
+        <button class="btn" id="copyBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Salin Deskripsi
+        </button>
+        <button class="btn secondary slim" id="resetBtn" type="button">Reset</button>
+      </div>
+      <p class="hint">Field yang dikosongkan otomatis tidak ditampilkan di hasil deskripsi.</p>
+    </div>
+  </section>
+
+  <!-- TAB 2: JUDUL PRODUK -->
+  <section class="panel" id="tab-judul">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Spek Unggulan (Hot)
+        </h2>
+        <span class="chip-meta">Pemisah |</span>
+      </div>
+      <div id="hotList">
+        <div class="hotrow single">
+          <input type="text" class="hot" autocomplete="off" placeholder="Masukkan spek hots">
+        </div>
+      </div>
+      <div class="row" style="margin-top:4px">
+        <button class="btn dashed" id="addHot" type="button">+ Tambah Spek Hot</button>
+        <button class="btn secondary slim" id="resetJudul" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Hasil Judul Produk
+        </h2>
+        <span class="chip-meta" id="judulChars">0 kar</span>
+      </div>
+      <div class="preview-box">
+        <div class="preview-bar">
+          <div class="dots"><span class="dot live"></span><span>FORMAT JUDUL</span></div>
+          <span>AUTO</span>
+        </div>
+        <output id="judul" class="judul-out"></output>
+      </div>
+      <div class="row">
+        <button class="btn" id="copyJudul" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Salin Judul
+        </button>
+      </div>
+      <p class="hint">Format otomatis diawali dengan <strong>Akun Free Fire</strong> dan dipisah tanda <code>|</code>.</p>
+    </div>
+  </section>
+
+  <!-- TAB 3: UCAPAN -->
+  <section class="panel" id="tab-ucapan">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Ucapan Terima Kasih
+        </h2>
+        <span class="chip-meta">1-Tap Salin</span>
+      </div>
+      <div class="ucapan-grid">
+        <button type="button" class="ut-card" data-ucapan="On">
+          <span class="ut-row">
+            <span class="ut-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </span>
+            <span class="ut-body">
+              <span class="ut-title">Ucapan Bind On</span>
+              <span class="ut-preview">Terima kasih! Login Google &amp; info proses bind…</span>
+            </span>
+            <span class="ut-action">Salin</span>
+          </span>
+        </button>
+
+        <button type="button" class="ut-card" data-ucapan="Kosong">
+          <span class="ut-row">
+            <span class="ut-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <span class="ut-body">
+              <span class="ut-title">Ucapan Bind Kosong</span>
+              <span class="ut-preview">Terima kasih! Login Facebook &amp; tips keamanan…</span>
+            </span>
+            <span class="ut-action">Salin</span>
+          </span>
+        </button>
+
+        <button type="button" class="ut-card" data-ucapan="Bio">
+          <span class="ut-row">
+            <span class="ut-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </span>
+            <span class="ut-body">
+              <span class="ut-title">Ucapan Bio</span>
+              <span class="ut-preview">TikTok @aziistorejb • Jgn Lupa Follow❤️</span>
+            </span>
+            <span class="ut-action">Salin</span>
+          </span>
+        </button>
+
+        <button type="button" class="ut-card" data-ucapan="Kendala">
+          <span class="ut-row">
+            <span class="ut-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+            <span class="ut-body">
+              <span class="ut-title">Ucapan Kendala</span>
+              <span class="ut-preview">Solusi verifikasi Google (tunggu 1–7 hari)…</span>
+            </span>
+            <span class="ut-action">Salin</span>
+          </span>
+        </button>
+      </div>
+      <p class="hint">Ketuk kartu mana saja untuk langsung menyalin teks template ke clipboard.</p>
+    </div>
+  </section>
+
+  <!-- TAB 4: PASSWORD -->
+  <section class="panel" id="tab-password">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Create Random Password
+        </h2>
+        <span class="chip-meta">Sesi ini: <strong id="pwCount">0</strong></span>
+      </div>
+      <div class="pw-vault">
+        <output id="pwOut" class="pw-out"></output>
+        <div class="pw-badges">
+          <span class="pill-tag ok">15 Karakter</span>
+          <span class="pill-tag">Huruf &amp; Angka</span>
+          <span class="pill-tag">Aman untuk Google</span>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="pwCopy" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Salin Password
+        </button>
+        <button class="btn secondary slim" id="pwNew" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Baru
+        </button>
+      </div>
+      <p class="hint">15 karakter huruf dan angka acak tanpa karakter khusus, aman dipakai untuk akun Google. Password tidak disimpan di mana pun dan tidak pernah berulang selama sesi ini.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Floating Toast Notification -->
+<div class="float-toast" id="floatToast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="floatToastText">Tersalin</span>
+</div>
+
+<!-- Bottom Navigation Dock -->
+<nav class="bottom-nav" aria-label="Menu utama">
+  <div class="nav-dock">
+    <button type="button" class="nav-btn active" data-tab="tab-deskripsi">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Deskripsi</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-judul">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      <span>Judul</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-ucapan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Ucapan</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-password">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>Password</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Theme switcher (4 presets, disimpan di localStorage)
+const THEME_KEY = 'azii_ui_theme';
+const THEME_META = {
+  gold: '#090a0f',
+  cyber: '#060b14',
+  crimson: '#0c080a',
+  light: '#f3f5f8'
+};
+const root = document.documentElement;
+function applyTheme(name) {
+  const t = Object.prototype.hasOwnProperty.call(THEME_META, name) ? name : 'gold';
+  root.setAttribute('data-ui-theme', t);
+  const meta = $('metaThemeColor');
+  if (meta) meta.setAttribute('content', THEME_META[t]);
+  document.querySelectorAll('[data-set-theme]').forEach(b => {
+    b.classList.toggle('active', b.dataset.setTheme === t);
+  });
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+}
+document.querySelectorAll('[data-set-theme]').forEach(btn => {
+  btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
+});
+try { applyTheme(localStorage.getItem(THEME_KEY) || 'gold'); } catch (e) { applyTheme('gold'); }
+
+// Bottom navigation tabs
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $(btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// Floating toast helper
+let toastTimer = null;
+function showToast(msg, isError) {
+  const el = $('floatToast');
+  $('floatToastText').textContent = msg;
+  el.classList.toggle('err', Boolean(isError));
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+// Clipboard helper dengan fallback aman untuk Android WebView / content://
+async function copyText(text, label) {
+  let ok = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (e) {
+      ok = false;
+    }
+  }
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;outline:0;opacity:0;font-size:16px;';
+    document.body.appendChild(ta);
+    try {
+      ta.focus({ preventScroll: true });
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    ta.remove();
+  }
+  if (ok) {
+    showToast(label || 'Tersalin', false);
+  } else {
+    showToast('Gagal menyalin otomatis', true);
+  }
+  return ok;
+}
+
+function build() {
+  const lines = [];
+  lines.push('🔥🔥 AZII STORE | MOHON DI BACA!! 🔥🔥');
+  lines.push('⚡ Stok Ready!');
+  lines.push('🇮🇩 Server Indonesia!');
+
+  if ($('bind').value === 'On') {
+    lines.push('🔓 Bind : On (Proses Rebind Sepaket)');
+    lines.push('📱 Login : Google');
+    $('bindBadge').textContent = 'Google';
+  } else {
+    lines.push('🔓 Bind : Kosong');
+    lines.push('📱 Login : Manajemen Facebook');
+    $('bindBadge').textContent = 'Facebook';
+  }
+
+  lines.push('✅ Aman 100% & Terpercaya');
+  lines.push('🛡️ Garansi : Anti Hack Back 100%');
+  lines.push('🚀 Pengiriman Cepat & Instan!');
+  lines.push('━━━━━━━━━━━━━━━━━━━━');
+
+  const fields = [
+    ['nickname', '🎮 Nickname'],
+    ['character', '👤 Character'],
+    ['diamonds', '💎 Diamonds'],
+    ['skin', '🎒 Vault'],
+    ['winrate', '📈 Win Rate']
+  ];
+  fields.forEach(([id, label]) => {
+    const val = $(id).value.trim();
+    if (val) lines.push(`${label} : ${val}`);
+  });
+
+  const br = $('rankBr').value.trim();
+  const cs = $('rankCs').value.trim();
+  if (br) lines.push(`🏆 Rank BR : ${br}`);
+  if (cs) lines.push(`⚔️ Rank CS : ${cs}`);
+
+  lines.push('━━━━━━━━━━━━━━━━━━━━');
+  lines.push('✨ Transaksi di Azii Store dijamin aman, terpercaya, dan proses super cepat. Jangan sampai keduluan yang lain, yuk langsung order sekarang dan siap mabar!');
+
+  const out = lines.join('\n');
+  $('result').textContent = out;
+  $('descStats').textContent = out.split('\n').length + ' baris';
+  $('descChars').textContent = out.length + ' kar';
+}
+
+document.querySelectorAll('#tab-deskripsi input[type=text]').forEach(el => {
+  el.addEventListener('input', build);
+  el.addEventListener('change', build);
+});
+
+document.querySelectorAll('#bindGroup button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#bindGroup button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    $('bind').value = btn.dataset.val;
+    build();
+  });
+});
+
+// Salin kode 0 skill
+const KODE_0_SKILL = '#FF#dGJ/ZW9jYmd4dW9yZH9xZ38=';
+let kodeTimer = null;
+$('copyKode').addEventListener('click', async () => {
+  const ok = await copyText(KODE_0_SKILL, 'Kode 0 Skill tersalin');
+  if (!ok) return;
+  const b = $('copyKode');
+  const label = b.querySelector('span');
+  b.classList.add('done');
+  label.textContent = 'Tersalin ✓';
+  clearTimeout(kodeTimer);
+  kodeTimer = setTimeout(() => {
+    b.classList.remove('done');
+    label.textContent = 'Salin Kode';
+  }, 1800);
+});
+
+$('copyBtn').addEventListener('click', () => copyText($('result').textContent, 'Deskripsi tersalin'));
+
+$('resetBtn').addEventListener('click', () => {
+  document.querySelectorAll('#tab-deskripsi input[type=text]').forEach(i => { i.value = ''; });
+  build();
+  showToast('Form deskripsi direset', false);
+});
+
+// Pesan Ucapan
+const msgOn = [
+  '🎮 Terima kasih sudah berbelanja di AZII STORE!🎮 ',
+  '',
+  'Halo kak! 👋 ',
+  'Semoga akun Free Fire-nya aman, nyaman dipakai, dan bikin main makin seru! 🔥',
+  '#🔐 Catatan login: Akun ini menggunakan login Google. Jangan membatalkan atau melepas proses bind ke akun Free Fire yang sedang berjalan, dan tunggu sampai benar-benar selesai. Jangan terburu-buru mengubah pengaturan akun selama proses bind. Jika ada kendala login atau bind, hubungi admin AZII STORE dulu.',
+  '#🔒 Keamanan akun: Jangan bagikan kode OTP, kata sandi, atau info login ke siapa pun.',
+  '',
+  '⭐ Kalau kakak puas, jangan lupa beri ulasan dan rating terbaik ya! 🥰',
+  'Terima kasih dan selamat bermain! 🏆🔥',
+  '— AZII STORE ❤️'
+];
+const msgEmpty = [
+  '🎮 Terima kasih sudah berbelanja di AZII STORE! 🎮',
+  'Halo kak! 👋 ',
+  'Semoga akun Free Fire-nya cocok dan bikin main makin seru! 🔥',
+  '#🔐 Catatan login: Akun ini menggunakan login Facebook. Pastikan kakak memakai akun Facebook yang sesuai dengan info dari admin, dan pastikan akunnya bisa diakses sebelum login. Kalau ada kendala, segera hubungi admin AZII STORE.',
+  '#🔒 Keamanan akun: Jaga kerahasiaan email, kata sandi, dan kode OTP, jangan bagikan info login ke siapa pun.',
+  '',
+  '⭐ Kalau kakak puas, jangan lupa beri ulasan dan rating terbaik ya! 🥰',
+  'Terima kasih dan semoga akunnya membawa banyak BOOYAH! 🏆🔥',
+  '— AZII STORE ❤️'
+];
+const msgBio = [
+  'TikTok @aziistorejb',
+  'Jgn Lupa Follow❤️'
+];
+const msgKendala = [
+  'Jika ada kendala "Kami tidak dapat memverifikasi diri Anda" saat mengamankan akun Google, mohon tunggu sekitar 1–7 hari ya, Kak. Terkadang pada perangkat baru, perubahan password memang belum bisa langsung dilakukan. 🙃🙏🏻'
+];
+
+const ucMap = { On: msgOn, Kosong: msgEmpty, Bio: msgBio, Kendala: msgKendala };
+let ucTimer = null;
+document.querySelectorAll('[data-ucapan]').forEach(card => {
+  card.addEventListener('click', async () => {
+    const key = card.dataset.ucapan;
+    const ok = await copyText(ucMap[key].join('\n'), 'Ucapan tersalin');
+    if (!ok) return;
+    document.querySelectorAll('.ut-card').forEach(c => {
+      c.classList.remove('copied');
+      c.querySelector('.ut-action').textContent = 'Salin';
+    });
+    card.classList.add('copied');
+    card.querySelector('.ut-action').textContent = '✓';
+    clearTimeout(ucTimer);
+    ucTimer = setTimeout(() => {
+      card.classList.remove('copied');
+      card.querySelector('.ut-action').textContent = 'Salin';
+    }, 1800);
+  });
+});
+
+// Judul Produk
+function syncDeleteBtns() {
+  const rows = document.querySelectorAll('#hotList .hotrow');
+  rows.forEach(row => {
+    const btn = row.querySelector('.btn-icon-del');
+    row.classList.toggle('single', rows.length === 1);
+    if (rows.length > 1 && !btn) {
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn-icon-del';
+      del.setAttribute('aria-label', 'Hapus baris');
+      del.textContent = '×';
+      del.addEventListener('click', () => {
+        row.remove();
+        syncDeleteBtns();
+        buildJudul();
+      });
+      row.appendChild(del);
+    } else if (rows.length === 1 && btn) {
+      btn.remove();
+    }
+  });
+}
+
+function buildJudul() {
+  const items = [...document.querySelectorAll('#hotList .hot')].map(i => i.value.trim()).filter(Boolean);
+  const out = ['Akun Free Fire', ...items].join(' | ');
+  $('judul').textContent = out;
+  $('judulChars').textContent = out.length + ' kar';
+}
+
+$('hotList').addEventListener('input', buildJudul);
+$('addHot').addEventListener('click', () => {
+  const row = document.createElement('div');
+  row.className = 'hotrow';
+  row.innerHTML = '<input type="text" class="hot" autocomplete="off" placeholder="Masukkan spek hots">';
+  $('hotList').appendChild(row);
+  syncDeleteBtns();
+  row.querySelector('input').focus();
+  buildJudul();
+});
+$('resetJudul').addEventListener('click', () => {
+  $('hotList').innerHTML = '<div class="hotrow single"><input type="text" class="hot" autocomplete="off" placeholder="Masukkan spek hots"></div>';
+  buildJudul();
+  showToast('Judul direset', false);
+});
+$('copyJudul').addEventListener('click', () => copyText($('judul').textContent, 'Judul tersalin'));
+
+buildJudul();
+build();
+
+// Random password generator (15 huruf dan angka acak, tanpa karakter khusus)
+const PW_LEN = 15;
+const PW_KEY = 'azii_used_passwords';
+try { localStorage.removeItem(PW_KEY); } catch (e) {}
+const LOWER = 'abcdefghijklmnopqrstuvwxyz', UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', DIGITS = '0123456789';
+const ALNUM = LOWER + UPPER + DIGITS;
+const usedPw = new Set();
+
+function randInt(max) {
+  const buf = new Uint32Array(1);
+  const limit = Math.floor(4294967296 / max) * max;
+  do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+  return buf[0] % max;
+}
+function makePassword() {
+  for (;;) {
+    let tail = '';
+    for (let i = 0; i < PW_LEN; i++) tail += ALNUM[randInt(ALNUM.length)];
+    if (!/[a-z]/.test(tail) || !/[A-Z]/.test(tail) || !/[0-9]/.test(tail)) continue;
+    if (usedPw.has(tail)) continue;
+    usedPw.add(tail);
+    return tail;
+  }
+}
+function newPassword() {
+  $('pwOut').textContent = makePassword();
+  $('pwCount').textContent = usedPw.size;
+}
+$('pwNew').addEventListener('click', newPassword);
+$('pwCopy').addEventListener('click', () => copyText($('pwOut').textContent, 'Password tersalin'));
+newPassword();
+</script>
+</body>
+</html>
